@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Read version number from file
+VERSION_NUM=$(cat versionNumber)
+# Update version number in source file
+sed -i "s/#define VERSION.*/#define VERSION \"$VERSION_NUM\"/" fileT_ClientServer.c
+# Increment version number in file
+echo $((VERSION_NUM + 1)) > versionNumber
+#compile
+g fileT_ClientServer.c
+if [ $? -ne 0 ]; then
+    echo "Compilation failed. Exiting."
+    exit 1
+fi
+echo "Compilation succeeded."
